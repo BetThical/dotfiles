@@ -1,0 +1,56 @@
+# Gruvbox Dark — moderno
+# ~/.config/mako/config
+
+font=JetBrainsMono Nerd Font 10
+width=380
+height=150
+outer-margin=12
+margin=8
+padding=14,16
+border-size=2
+border-radius=12
+border-color=#a89984
+background-color=#282828f2
+text-color=#ebdbb2
+progress-color=over #b8bb26
+icons=1
+icon-path=/usr/share/icons/Papirus-Dark:/usr/share/icons/gnome:/usr/share/pixmaps
+max-icon-size=48
+markup=1
+actions=1
+default-timeout=5000
+ignore-timeout=0
+layer=top
+anchor=top-right
+sort=-time
+group-by=app-name
+
+# urgente — rojo gruvbox
+[urgency=critical]
+border-color=#fb4934
+background-color=#3c3836f2
+text-color=#fbf1c7
+default-timeout=0
+
+# normal — borde aqua sutil
+[urgency=normal]
+border-color=#8ec07c
+
+# baja — muted
+[urgency=low]
+border-color=#504945
+text-color=#a89984
+default-timeout=3000
+
+# no molestar
+[mode=do-not-disturb]
+invisible=1
+
+# Spotify / música — amarillo
+[app-name=Spotify]
+border-color=#fabd2f
+
+# volumen / brillo — azul, rápido
+[summary~="vol.*|bright.*"]
+border-color=#83a598
+default-timeout=2000

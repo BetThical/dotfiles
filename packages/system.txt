@@ -1,0 +1,14 @@
+# Paquetes de sistema que NO instala este script.
+# Son específicos del hardware/boot de esta máquina. Instálalos a mano
+# si estás reconstruyendo el equipo desde cero.
+#
+# base
+# linux
+# linux-firmware
+# linuxconsole
+# linux-headers
+# nvidia-open
+# nvidia-utils
+# grub
+# efibootmgr
+# dkms

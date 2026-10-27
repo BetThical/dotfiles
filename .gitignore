@@ -1,0 +1,30 @@
+# Backups y basura local
+*.bak
+*.bak.*
+*.orig
+*.rej
+.DS_Store
+.idea/
+.vscode/
+
+# Secretos: nunca deberían acabar en el repo
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*_rsa
+id_ed25519
+id_rsa
+auth.json
+service.json
+**/hosts.yml
+**/config.yml.bak
+.ssh/
+.gnupg/
+
+# Cachés
+.cache/
+node_modules/
+__pycache__/
+*.pyc

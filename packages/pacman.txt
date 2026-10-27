@@ -1,0 +1,98 @@
+# Paquetes oficiales de Arch que forman parte del entorno.
+# Instalación: sudo pacman -S --needed - < packages/pacman.txt
+# Revisa la lista antes de usarla en otra máquina.
+
+# --- Base del sistema de usuario ---
+base-devel
+git
+zsh
+starship
+curl
+wget
+unzip
+zip
+man-db
+man-pages
+tree
+xdg-user-dirs
+xdg-utils
+
+# --- Wayland / escritorio ---
+niri
+hyprland
+xwayland-satellite
+xdg-desktop-portal-gtk
+xdg-desktop-portal-gnome
+networkmanager
+blueman
+bluez
+bluez-utils
+udiskie
+gnome-disk-utility
+flatpak
+
+# --- Barra, launcher, notificaciones, bloqueo ---
+waybar
+fuzzel
+mako
+swaync
+swaybg
+swaylock
+brightnessctl
+pamixer
+playerctl
+wl-clipboard
+
+# --- Terminales y editores ---
+kitty
+alacritty
+neovim
+btop
+htop
+
+# --- Audio ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+
+# --- Tipografías e iconos ---
+adwaita-fonts
+papirus-icon-theme
+# Las fuentes JetBrains/Comic/SF Pro se instalan desde assets/fonts.
+
+# --- Aplicaciones principales ---
+discord
+keepassxc
+libreoffice-still
+signal-desktop
+syncthing
+thunderbird
+torbrowser-launcher
+zathura
+zathura-pdf-mupdf
+
+# --- Desarrollo ---
+docker
+docker-compose
+github-cli
+glab
+go
+jdk-openjdk
+jdk21-openjdk
+jdk25-openjdk
+jdk8-openjdk
+postgresql
+
+# --- Utilidades ---
+evtest
+id3v2
+net-tools
+openbsd-netcat
+openresolv
+openvpn
+perl-image-exiftool
+traceroute
+wireguard-tools
+yt-dlp

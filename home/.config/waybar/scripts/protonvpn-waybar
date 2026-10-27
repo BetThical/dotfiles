@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -u
+
+PROTONVPN_BIN="$(command -v protonvpn || true)"
+
+json_escape() {
+  sed ':a;N;$!ba;s/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g'
+}
+
+print_json() {
+  local text="$1"
+  local tooltip="$2"
+  local class="$3"
+  local text_escaped tooltip_escaped
+  text_escaped="$(printf '%s' "$text" | json_escape)"
+  tooltip_escaped="$(printf '%s' "$tooltip" | json_escape)"
+  printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$text_escaped" "$tooltip_escaped" "$class"
+}
+
+read_status() {
+  "$PROTONVPN_BIN" status 2>&1 || true
+}
+
+classify_status() {
+  local raw="$1"
+  local lower
+  lower="$(printf '%s' "$raw" | tr '[:upper:]' '[:lower:]')"
+
+  if [[ "$lower" =~ connected ]]; then
+    printf 'connected'
+  elif [[ "$lower" =~ connecting|initializing ]]; then
+    printf 'connecting'
+  elif [[ "$lower" =~ disconnected|not\ connected|no\ active\ proton\ vpn\ connection ]]; then
+    printf 'disconnected'
+  else
+    printf 'error'
+  fi
+}
+
+text_for_class() {
+  case "$1" in
+    connected) printf '󰖂 VPN' ;;
+    connecting) printf '󱠾 VPN' ;;
+    disconnected) printf '󰌙 VPN' ;;
+    *) printf ' VPN' ;;
+  esac
+}
+
+toggle_connection() {
+  local raw status output
+  raw="$(read_status)"
+  status="$(classify_status "$raw")"
+
+  if [[ "$status" == "connected" ]]; then
+    output="$("$PROTONVPN_BIN" disconnect 2>&1)"
+    sleep 1
+  else
+    output="$("$PROTONVPN_BIN" connect 2>&1)"
+    sleep 1
+  fi
+
+  if [[ $? -ne 0 ]]; then
+    print_json " VPN" "$output" "error"
+    exit 0
+  fi
+
+  raw="$(read_status)"
+  status="$(classify_status "$raw")"
+  text="$(text_for_class "$status")"
+  print_json "$text" "$raw" "$status"
+}
+
+main() {
+  if [[ -z "$PROTONVPN_BIN" ]]; then
+    print_json " VPN" "No se encontró el comando protonvpn" "error"
+    exit 0
+  fi
+
+  if [[ "${1:-}" == "--toggle" ]]; then
+    toggle_connection
+  fi
+
+  local raw status text
+  raw="$(read_status)"
+  status="$(classify_status "$raw")"
+  text="$(text_for_class "$status")"
+  print_json "$text" "$raw" "$status"
+}
+
+main "$@"

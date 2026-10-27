@@ -1,0 +1,11 @@
+# Paquetes de AUR que usa este entorno.
+# install.sh instala yay-bin automáticamente si no hay yay/paru.
+# Revisa la lista antes de usarla en otra máquina.
+
+firefox-bin
+helium-browser-bin
+localsend-bin
+opencode-beta
+pwvucontrol
+visual-studio-code-bin
+clips

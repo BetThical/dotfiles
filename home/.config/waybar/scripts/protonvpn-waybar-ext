@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# ProtonVPN Waybar Enhanced Module - Extended Features Script
+# Proporciona información detallada y funcionalidades avanzadas
+
+set -u
+
+PROTONVPN_BIN="$(command -v protonvpn || true)"
+CACHE_DIR="${HOME}/.cache/waybar"
+STATUS_CACHE="${CACHE_DIR}/protonvpn_status"
+
+mkdir -p "$CACHE_DIR"
+
+json_escape() {
+  sed ':a;N;$!ba;s/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g'
+}
+
+print_json() {
+  local text="$1"
+  local tooltip="$2"
+  local class="$3"
+  local alt="${4:-}"
+  
+  local text_escaped tooltip_escaped alt_escaped
+  text_escaped="$(printf '%s' "$text" | json_escape)"
+  tooltip_escaped="$(printf '%s' "$tooltip" | json_escape)"
+  alt_escaped="$(printf '%s' "$alt" | json_escape)"
+  
+  if [[ -n "$alt" ]]; then
+    printf '{"text":"%s","tooltip":"%s","class":"%s","alt":"%s"}\n' "$text_escaped" "$tooltip_escaped" "$class" "$alt_escaped"
+  else
+    printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$text_escaped" "$tooltip_escaped" "$class"
+  fi
+}
+
+get_status_verbose() {
+  if [[ -z "$PROTONVPN_BIN" ]]; then
+    return 1
+  fi
+  
+  "$PROTONVPN_BIN" status 2>&1
+}
+
+extract_server_info() {
+  local status="$1"
+  local server country ip
+  
+  server="$(printf '%s' "$status" | grep -i 'server' | head -1 | sed 's/.*: //' || true)"
+  country="$(printf '%s' "$status" | grep -i 'country' | head -1 | sed 's/.*: //' || true)"
+  ip="$(printf '%s' "$status" | grep -i 'ip' | head -1 | sed 's/.*: //' || true)"
+  
+  printf "Server: %s\nCountry: %s\nIP: %s" "$server" "$country" "$ip"
+}
+
+classify_status() {
+  local raw="$1"
+  local lower
+  lower="$(printf '%s' "$raw" | tr '[:upper:]' '[:lower:]')"
+
+  if [[ "$lower" =~ connected ]]; then
+    printf 'connected'
+  elif [[ "$lower" =~ connecting|initializing ]]; then
+    printf 'connecting'
+  elif [[ "$lower" =~ disconnected|not\ connected|no\ active\ proton\ vpn\ connection ]]; then
+    printf 'disconnected'
+  else
+    printf 'error'
+  fi
+}
+
+text_for_class() {
+  case "$1" in
+    connected) printf '󰖂' ;;
+    connecting) printf '󱠾' ;;
+    disconnected) printf '󰌙' ;;
+    *) printf '' ;;
+  esac
+}
+
+notify() {
+  local title="$1"
+  local message="$2"
+  
+  if command -v notify-send &> /dev/null; then
+    notify-send -u low -t 3000 "$title" "$message"
+  fi
+}
+
+handle_toggle() {
+  if [[ -z "$PROTONVPN_BIN" ]]; then
+    print_json " VPN" "ProtonVPN no encontrado" "error"
+    return 1
+  fi
+
+  local raw status output icon
+  raw="$(get_status_verbose)"
+  status="$(classify_status "$raw")"
+
+  if [[ "$status" == "connected" ]]; then
+    output="$("$PROTONVPN_BIN" disconnect 2>&1)"
+    notify "ProtonVPN" "Desconectando..."
+    sleep 2
+  else
+    output="$("$PROTONVPN_BIN" connect 2>&1)"
+    notify "ProtonVPN" "Conectando..."
+    sleep 2
+  fi
+
+  if [[ $? -ne 0 ]]; then
+    print_json " VPN" "Error: $output" "error"
+    notify "ProtonVPN" "Error en la operación"
+    return 1
+  fi
+
+  raw="$(get_status_verbose)"
+  status="$(classify_status "$raw")"
+  icon="$(text_for_class "$status")"
+  
+  case "$status" in
+    connected) notify "ProtonVPN" "Conectado exitosamente" ;;
+    disconnected) notify "ProtonVPN" "Desconectado" ;;
+  esac
+  
+  print_json "$icon VPN" "$raw" "$status"
+}
+
+handle_status() {
+  if [[ -z "$PROTONVPN_BIN" ]]; then
+    print_json " VPN" "ProtonVPN no encontrado" "error"
+    return 1
+  fi
+
+  local raw status icon
+  raw="$(get_status_verbose)"
+  status="$(classify_status "$raw")"
+  icon="$(text_for_class "$status")"
+  
+  print_json "$icon VPN" "$raw" "$status"
+}
+
+main() {
+  case "${1:-status}" in
+    --toggle)
+      handle_toggle
+      ;;
+    --status)
+      handle_status
+      ;;
+    *)
+      handle_status
+      ;;
+  esac
+}
+
+main "$@"

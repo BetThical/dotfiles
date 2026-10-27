@@ -1,0 +1,130 @@
+//* ----------- 💫 https://github.com/JaKooLit 💫 -------- */
+//* ............................................*/
+//* .............CHRYSANTHEMUM.......................*/
+//* ............................................*/
+//* --- 👍 designed by https://github.com/Krautt  👍 --- */
+
+{
+"include": "~/.config/waybar/modules",
+"layer": "top",
+//"mode": "dock",
+"exclusive": true,
+"passthrough": false,
+"position": "top",
+"spacing": 5,
+"fixed-center": true,
+"ipc": true,
+"margin-left": 5,
+"margin-right": 5,
+"margin-top": 4,
+	
+"modules-left": ["clock#gar", "tray", "custom/notification" ],
+  
+"modules-center": ["niri/workspaces"], 
+	
+"modules-right": ["pulseaudio#gar","backlight#gar","battery#gar"],
+
+// M O D U L E S //
+
+"niri/workspaces": {
+  "format": "{icon}",
+  "format-icons": {
+    "default": "",
+    "active": ""  
+  }
+}, 
+
+"clock#gar": {
+  //"format": "{:%A, %I:%M %P}",
+	"format": "{:%a %d | %H:%M}",
+	"format-alt": "{:%A, %d %B, %Y (%R)}"
+},
+
+"hyprland/window#gar": {
+  "format": "{}",
+  "max-length": 60
+},
+
+"pulseaudio#gar": {
+  "format": "{icon} {volume}%",
+  "format-bluetooth": "{icon}  {volume}%",
+  "format-bluetooth-muted": "   {icon}",
+  "format-muted": "󰸈  ",
+  "format-icons": {
+    "headphone": "  ",
+    "hands-free": "",
+    "headset": "",
+    "phone": "",
+    "portable": "",
+    "car": "",
+    "default": [" ", " ", "  "]
+  },
+  "on-click": "pamixer --toggle-mute",
+  "on-click-right": "pavucontrol",
+  "tooltip": false
+},
+
+"backlight#gar": {
+  //"device": "intel_backlight",
+  "format": "{icon}   {percent}%",
+  "format-icons": ["", ""]
+},
+
+"battery#gar": {
+  "interval": 60,
+  "align": 0,
+  "rotate": 0,
+  //"bat": "BAT1",
+  //"adapter": "ACAD",
+  "full-at": 100,
+  "design-capacity": false,
+  "states": {
+    "good": 95,
+    "warning": 30,
+    "critical": 15
+       },
+  "format": "{icon}   {capacity}%",
+  "format-charging": "  {capacity}%",
+  "format-plugged": "󱘖   {capacity}%",
+  "format-full": "{icon} Full",
+  "format-alt": "{icon} {time}",
+  "format-icons": ["", "", "", "", ""],
+  "format-time": "{H}h {M}min",
+  "tooltip": true,
+  "tooltip-format": "{timeTo} {power}w",
+  "on-click-right": "~/.config/hypr/scripts/wlogout.sh",
+}, 
+
+"custom/protonvpn": {
+  "format": "{}",
+  "return-type": "json",
+  "exec": "~/.config/waybar/scripts/protonvpn-waybar",
+  "interval": 5,
+  "on-click": "~/.config/waybar/scripts/protonvpn-waybar --toggle",
+  "tooltip": true
+},
+
+  
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span foreground='red'><sup></sup></span>",
+      "none": " ",
+      "dnd-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-none": " ",
+      "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "inhibited-none": " ",
+      "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-inhibited-none": " "
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+}

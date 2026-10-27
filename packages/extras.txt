@@ -1,0 +1,40 @@
+# Extras opcionales: hardware, juegos, impresión, servicios y apps heredadas.
+# No se instalan por defecto. Usa: ./install.sh --extras
+# Pueden mezclar paquetes oficiales y de AUR; el instalador los separa.
+
+# Virtualización y controladores
+virtualbox
+virtualbox-host-dkms
+dkms
+linux-headers
+xpadneo-dkms
+cnijfilter2
+
+# Juegos
+# steam requiere multilib habilitado en /etc/pacman.conf
+steam
+lutris
+wine
+remoteplaydetached-bin
+winboat-bin
+
+# Impresión y documentos
+cups
+cups-pdf
+texlive-doc
+
+# Servicios y utilidades opcionales
+jellyfin-server
+jellyfin-web
+gtop
+gotop
+cloudflare-warp-bin
+
+# Configs heredadas (rofi/hypr) que necesitan estos binarios
+rofi
+grim
+slurp
+cliphist
+hyprlock
+hypridle
+hyprpaper

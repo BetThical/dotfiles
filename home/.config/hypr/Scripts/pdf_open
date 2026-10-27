@@ -1,0 +1,2 @@
+#!/bin/bash
+command find ~/cosas -name "*.pdf" | rofi -dmenu | xargs -I_ zathura _
