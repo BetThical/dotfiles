@@ -338,8 +338,14 @@ link_dotfiles() {
         "$HOME_DIR/.local/share/fonts/JetBrainsMonoNerdFont"
     link_path "$REPO_DIR/assets/fonts/ComicNeue" \
         "$HOME_DIR/.local/share/fonts/ComicNeue"
-    link_path "$REPO_DIR/assets/fonts/SFProDisplay" \
-        "$HOME_DIR/.local/share/fonts/SFProDisplay"
+    # SF Pro Display es una fuente propietaria de Apple: no se incluye en el
+    # repo público. Si existe una copia local (ignorada por Git), se enlaza.
+    if [[ -d "$REPO_DIR/assets/fonts/SFProDisplay" ]]; then
+        link_path "$REPO_DIR/assets/fonts/SFProDisplay" \
+            "$HOME_DIR/.local/share/fonts/SFProDisplay"
+    else
+        warn "SF Pro Display no está incluida (fuente propietaria de Apple); se omite."
+    fi
     link_path "$REPO_DIR/assets/themes/Gruvbox-Material-Dark" \
         "$HOME_DIR/.themes/Gruvbox-Material-Dark"
     link_path "$REPO_DIR/assets/themes/Gruvbox-Material-Dark-HIDPI" \

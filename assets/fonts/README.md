@@ -7,8 +7,10 @@
 - `ComicNeue/`: Comic Neue Regular/Bold.
   Licencia SIL Open Font License.
   Origen: https://comicneue.com/
-- `SFProDisplay/`: SF Pro Display Regular/Bold, usada por `hyprlock`.
-  Fuente propietaria de Apple: **no redistribuir**.
+- `SFProDisplay/`: no incluida en el repositorio público. Es una fuente
+  propietaria de Apple (usada por `hyprlock`): **no redistribuir**. Si la
+  tienes, colócala en esta carpeta (está ignorada por Git) y el instalador
+  la enlazará en `~/.local/share/fonts`.
 
 El instalador enlaza estas carpetas en `~/.local/share/fonts` y ejecuta
 `fc-cache -f`.

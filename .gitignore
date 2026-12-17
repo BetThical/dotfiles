@@ -23,6 +23,9 @@ service.json
 .ssh/
 .gnupg/
 
+# Fuente propietaria de Apple: solo copia local, no se publica en el repo
+assets/fonts/SFProDisplay/
+
 # Cachés
 .cache/
 node_modules/

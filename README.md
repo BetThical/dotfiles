@@ -3,7 +3,9 @@
 Configuración personal de Arch Linux + **niri** (Wayland), con zsh, waybar,
 fuzzel, mako, kitty/alacritty, Neovim y el tema **Gruvbox Material Dark**.
 
-El repo incluye las fuentes y los temas que uso, no solo los archivos de texto.
+El repo incluye los temas, las fuentes con licencia libre y el resto de la
+configuración que uso, no solo los archivos de texto. Las fuentes propietarias
+(SF Pro Display, de Apple) no se redistribuyen.
 
 ## Instalación rápida
 
@@ -83,8 +85,7 @@ dotfiles/
 └── assets/
     ├── fonts/
     │   ├── JetBrainsMonoNerdFont/   # 10 variantes usadas + OFL
-    │   ├── ComicNeue/
-    │   └── SFProDisplay/            # usada por hyprlock
+    │   └── ComicNeue/
     ├── themes/
     │   ├── Gruvbox-Material-Dark/
     │   └── Gruvbox-Material-Dark-HIDPI/
@@ -94,7 +95,7 @@ dotfiles/
         └── mundo_ardiendo.png
 ```
 
-Tamaño aproximado: **52 MB** de archivos (el repo con `.git` ronda los 73 MB).
+Tamaño aproximado: **45 MB** de archivos (el repo con `.git` ronda los 63 MB).
 
 ## Qué instala
 
@@ -121,10 +122,10 @@ Se enlazan en `~/.local/share/fonts` y se ejecuta `fc-cache -f`:
 - **JetBrainsMono Nerd Font** y **JetBrainsMono Nerd Font Mono**
   (Regular, Bold, Italic, BoldItalic, ExtraBold, ExtraBoldItalic).
 - **Comic Neue**.
-- **SF Pro Display** (Regular/Bold), usada por `hyprlock`.
-
-> SF Pro es una fuente propietaria de Apple. Está aquí para uso personal;
-> **no la publiques** en un repo público.
+- **SF Pro Display** (Regular/Bold), usada por `hyprlock`: **no incluida** en
+  el repositorio por ser una fuente propietaria de Apple. Si ya la tienes,
+  puedes colocarla en `assets/fonts/SFProDisplay/` (esa carpeta está ignorada
+  por Git) y el instalador la enlazará igualmente.
 
 ### Temas y assets
 
@@ -188,4 +189,5 @@ Elimina solo los enlaces que apuntan a `~/dotfiles`. Los backups quedan en
   `~/.config/themes/kitty_gruvbox_theme/`.
 - **Alacritty theme**: licencia incluida en
   `~/.config/alacritty/themes/LICENSE`.
-- **SF Pro Display**: propietaria de Apple; no redistribuir.
+- **SF Pro Display**: propietaria de Apple; no incluida ni redistribuida en
+  este repositorio.
