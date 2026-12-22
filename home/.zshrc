@@ -72,11 +72,7 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
-if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
-  source "$ZSH/oh-my-zsh.sh"
-else
-  echo "oh-my-zsh no está instalado; ejecuta ~/dotfiles/install.sh" >&2
-fi
+source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
@@ -112,26 +108,32 @@ alias ..="cd .."
 alias ...="cd ../.."
 alias ....="cd ../../.."
 
-if command -v starship >/dev/null 2>&1; then
-  eval "$(starship init zsh)"
-fi
+eval "$(starship init zsh)"
 
 ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
-[[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] && . "$HOME/.dart-cli-completion/zsh-config.zsh" || true
+[[ -f /home/betthical/.dart-cli-completion/zsh-config.zsh ]] && . /home/betthical/.dart-cli-completion/zsh-config.zsh || true
 ## [/Completion]
 
 
 # pnpm
-export PNPM_HOME="$HOME/.local/share/pnpm"
+export PNPM_HOME="/home/betthical/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
-# spicetify
-[[ -d "$HOME/.spicetify" ]] && export PATH="$PATH:$HOME/.spicetify"
+export PATH=$PATH:/home/betthical/.spicetify
 
 # opencode
-[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
+export PATH=/home/betthical/.opencode/bin:$PATH
+
+# opencode-screenshot-vision: backend local con Ollama (privado, sin nube)
+export PATH="$HOME/.local/bin:$PATH"
+export OPENCODE_VISION_LOCAL_MODEL="qwen3-vl:4b-instruct"
+export OPENCODE_VISION_BACKENDS="local"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/betthical/.local/bin:$PATH"

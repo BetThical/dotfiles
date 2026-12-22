@@ -18,11 +18,11 @@
 "margin-right": 5,
 "margin-top": 4,
 	
-"modules-left": ["clock#gar", "tray", "custom/notification" ],
+"modules-left": ["clock#gar", "mpris#music", "custom/notification" ],
   
 "modules-center": ["niri/workspaces"], 
 	
-"modules-right": ["pulseaudio#gar","backlight#gar","battery#gar"],
+"modules-right": ["bluetooth","pulseaudio#gar","backlight#gar","battery#gar"],
 
 // M O D U L E S //
 
@@ -43,6 +43,25 @@
 "hyprland/window#gar": {
   "format": "{}",
   "max-length": 60
+},
+
+"mpris#music": {
+  "player": "playerctld",
+  "ignored-players": ["chromium"],
+  "format": "<span foreground='#d79921'>{status_icon}</span> {artist} - {title}",
+  "format-paused": "<span foreground='#928374'>{status_icon}</span> <i>{artist} - {title}</i>",
+  "format-stopped": "",
+  "max-length": 50,
+  "tooltip-format": "{artist}\n<i>{album}</i> — {title}\n{status} · {length}",
+  "status-icons": {
+    "playing": "\uf04b",
+    "paused": "\uf04c"
+  },
+  "on-click": "playerctl play-pause",
+  "on-click-middle": "playerctl previous",
+  "on-click-right": "playerctl next",
+  "on-scroll-up": "playerctl next",
+  "on-scroll-down": "playerctl previous"
 },
 
 "pulseaudio#gar": {

@@ -46,7 +46,7 @@ tooltip {
 	border-width: 2px;
 	border-style: solid;
 	border-color: #665c54;
-	color: #fbf1f7;
+	color: #fbf1c7;
 }
 
 /*-----module groups----*/
@@ -157,6 +157,31 @@ tooltip {
 	padding-bottom: 3px;
 	padding-right: 6px;
 	padding-left: 6px;
+}
+
+/* ----- Gruvbox: reproductor de música ----- */
+#mpris {
+	color: #665c64;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+#mpris.paused {
+	color: #928374;
+}
+
+/* ----- Gruvbox: bluetooth ----- */
+#bluetooth {
+	color: #458588;
+}
+
+#bluetooth.connected {
+	color: #98971a;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+	color: #928374;
 }
 	 
 #temperature.critical {

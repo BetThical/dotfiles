@@ -8,4 +8,8 @@
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
-[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+. "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/betthical/.local/bin:$PATH"

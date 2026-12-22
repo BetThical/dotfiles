@@ -46,6 +46,10 @@ default-timeout=3000
 [mode=do-not-disturb]
 invisible=1
 
+# excepción: las urgentes (críticas) sí se muestran en no molestar
+[urgency=critical]
+invisible=0
+
 # Spotify / música — amarillo
 [app-name=Spotify]
 border-color=#fabd2f
