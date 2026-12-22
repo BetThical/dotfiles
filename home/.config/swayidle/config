@@ -1,13 +1,9 @@
-# Auto-bloqueo y gestión de pantalla — se ejecuta con `swayidle -w`
+# Timeouts de inactividad — esta instancia la gestiona fullscreen-idle-guard.py,
+# que la pausa mientras hay una ventana a pantalla completa enfocada.
+# Los hooks de suspensión viven en config-sleep para estar siempre activos.
 
 # 5 min sin actividad: bloquear
 timeout 300 'gtklock --daemonize'
 
 # 10 min sin actividad: apagar la pantalla (DPMS)
 timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'
-
-# Antes de suspender/hibernar: bloquear siempre
-before-sleep 'gtklock --daemonize'
-
-# Al volver de suspender: encender pantallas por si el DPMS no las restaura
-after-resume 'niri msg action power-on-monitors'

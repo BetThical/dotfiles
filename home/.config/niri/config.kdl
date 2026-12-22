@@ -256,8 +256,10 @@ layout {
 spawn-at-startup "waybar"
 spawn-at-startup "qs" "-n" "-c" "bt-panel"
 spawn-at-startup "swaybg -i ~/Pictures/mundo_ardiendo.png" 
-// Auto-bloqueo a los 5 min y apagado de pantalla a los 10 min (ver ~/.config/swayidle/config).
-spawn-at-startup "swayidle" "-w"
+// Auto-bloqueo a los 5 min y apagado de pantalla a los 10 min, salvo con una
+// ventana a pantalla completa enfocada (ver ~/.config/niri/fullscreen-idle-guard.py
+// y ~/.config/swayidle/config*).
+spawn-at-startup "/home/betthical/.config/niri/fullscreen-idle-guard.py"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
