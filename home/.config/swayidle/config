@@ -1,0 +1,13 @@
+# Auto-bloqueo y gestión de pantalla — se ejecuta con `swayidle -w`
+
+# 5 min sin actividad: bloquear
+timeout 300 'gtklock --daemonize'
+
+# 10 min sin actividad: apagar la pantalla (DPMS)
+timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'
+
+# Antes de suspender/hibernar: bloquear siempre
+before-sleep 'gtklock --daemonize'
+
+# Al volver de suspender: encender pantallas por si el DPMS no las restaura
+after-resume 'niri msg action power-on-monitors'

@@ -1,0 +1,93 @@
+/* gtklock — tema Gruvbox sobre el wallpaper desenfocado */
+
+window {
+    background-image: url("/home/betthical/Pictures/mundo_ardiendo_blur.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #1d2021;
+}
+
+/* Tarjeta central */
+#window-box {
+    background-color: rgba(29, 32, 33, 0.80);
+    border: 1px solid rgba(131, 165, 152, 0.45);
+    border-radius: 24px;
+    padding: 44px 60px;
+    margin: 0;
+}
+
+#time-box {
+    margin-bottom: 16px;
+}
+
+#clock-label {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 78px;
+    font-weight: bold;
+    color: #ebdbb2;
+    letter-spacing: 2px;
+}
+
+#date-label {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 18px;
+    color: #a89984;
+}
+
+#body-grid {
+    margin-top: 20px;
+}
+
+#input-label {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    color: #a89984;
+    margin-right: 12px;
+}
+
+#input-field {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 16px;
+    color: #ebdbb2;
+    background-color: #282828;
+    border: 2px solid #504945;
+    border-radius: 10px;
+    padding: 9px 12px;
+    caret-color: #fabd2f;
+}
+
+#input-field:focus {
+    border-color: #83a598;
+}
+
+#unlock-button {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    font-weight: bold;
+    color: #282828;
+    background-color: #b8bb26;
+    background-image: none;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 22px;
+    margin-left: 10px;
+}
+
+#unlock-button:hover {
+    background-color: #d5d97a;
+}
+
+#unlock-button:active {
+    background-color: #98971a;
+}
+
+#error-label {
+    color: #fb4934;
+    font-size: 14px;
+}
+
+#warning-label {
+    color: #fabd2f;
+    font-size: 14px;
+}
