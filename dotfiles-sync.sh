@@ -12,7 +12,8 @@
 #
 set -Eeuo pipefail
 
-REPO_DIR="${DOTFILES_REPO:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)}"
+SELF_PATH="$(readlink -f -- "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
+REPO_DIR="${DOTFILES_REPO:-$(cd -- "$(dirname -- "$SELF_PATH")" && pwd -P)}"
 HOME_DIR="${HOME:?HOME no está definido}"
 
 DRY_RUN=0
