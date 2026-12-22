@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Abre/cierra el panel de Bluetooth de Quickshell desde Waybar.
+# Si Quickshell no está corriendo, lo arranca en segundo plano.
+
+set -u
+
+if qs -c bt-panel ipc call bluetooth toggle >/dev/null 2>&1; then
+  exit 0
+fi
+
+qs -n -c bt-panel -d >/dev/null 2>&1
+sleep 0.8
+qs -c bt-panel ipc call bluetooth toggle >/dev/null 2>&1

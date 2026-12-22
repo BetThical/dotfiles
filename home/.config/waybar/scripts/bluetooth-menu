@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# Menú Bluetooth para Waybar usando fuzzel.
+#
+# Uso:
+#   bluetooth-menu           Abre el menú (se refresca tras cada acción)
+#   bluetooth-menu --toggle  Enciende/apaga el adaptador (click central)
+#   bluetooth-menu --print   Imprime las entradas (para depurar)
+
+set -uo pipefail
+
+FUZZEL_OPTS=(
+  --dmenu
+  --placeholder="Buscar dispositivo…"
+  --anchor=top-right
+  --x-margin=8
+  --y-margin=34
+  --width=56
+  --lines=10
+  --minimal-lines
+)
+
+notify() {
+  local title="$1" body="${2:-}"
+  if [[ -n "$body" ]]; then
+    notify-send -a "Bluetooth" -i bluetooth "$title" "$body" >/dev/null 2>&1 || true
+  else
+    notify-send -a "Bluetooth" -i bluetooth "$title" >/dev/null 2>&1 || true
+  fi
+}
+
+adapter_powered() {
+  bluetoothctl show 2>/dev/null | grep -q '^[[:space:]]*Powered: yes'
+}
+
+device_connected() {
+  bluetoothctl info "$1" 2>/dev/null | grep -q '^[[:space:]]*Connected: yes'
+}
+
+device_battery() {
+  bluetoothctl info "$1" 2>/dev/null \
+    | sed -n 's/.*Battery Percentage:.*(\([0-9]\+\)).*/\1/p' \
+    | head -n1
+}
+
+connected_macs() {
+  bluetoothctl devices Connected 2>/dev/null | awk '/^Device / {print $2}'
+}
+
+toggle_power() {
+  if adapter_powered; then
+    bluetoothctl power off >/dev/null 2>&1
+    notify "Bluetooth apagado"
+  else
+    bluetoothctl power on >/dev/null 2>&1
+    notify "Bluetooth encendido"
+  fi
+}
+
+scan_devices() {
+  notify "Buscando dispositivos…" "Esto tarda unos 8 segundos"
+  bluetoothctl --timeout 8 scan on >/dev/null 2>&1
+  notify "Búsqueda terminada" "Elige un dispositivo de la lista"
+}
+
+toggle_device() {
+  local mac="$1" name="$2"
+
+  if device_connected "$mac"; then
+    if bluetoothctl disconnect "$mac" 2>&1 | grep -qi 'success'; then
+      notify "Desconectado" "$name"
+    else
+      notify "No se pudo desconectar" "$name"
+    fi
+  else
+    notify "Conectando…" "$name"
+    if bluetoothctl connect "$mac" 2>&1 | grep -qi 'success'; then
+      notify "Conectado" "$name"
+    else
+      notify "No se pudo conectar" "$name"
+    fi
+  fi
+}
+
+menu_entries() {
+  if adapter_powered; then
+    local connected
+    connected=$(connected_macs)
+    printf '%s\n' "󰂲 Apagar Bluetooth"
+    printf '%s\n' "󰑐 Buscar dispositivos"
+    while read -r _ mac name; do
+      [[ -z "${mac:-}" ]] && continue
+      if grep -qxF "$mac" <<< "$connected"; then
+        local battery suffix=""
+        battery=$(device_battery "$mac")
+        [[ -n "$battery" ]] && suffix=" · ${battery}%"
+        printf '%s\n' "󰂱 ${name} — conectado${suffix} [${mac}]"
+      else
+        printf '%s\n' "󰂯 ${name} [${mac}]"
+      fi
+    done < <(bluetoothctl devices 2>/dev/null)
+    printf '%s\n' "󰒓 Abrir Blueman"
+    printf '%s\n' "󰅖 Cerrar"
+  else
+    printf '%s\n' "󰂯 Encender Bluetooth"
+    printf '%s\n' "󰒓 Abrir Blueman"
+    printf '%s\n' "󰅖 Cerrar"
+  fi
+}
+
+open_menu() {
+  while :; do
+    local prompt="󰂯 " choice mac name entries
+    adapter_powered || prompt="󰂲 "
+
+    entries=$(menu_entries)
+    choice=$(printf '%s\n' "$entries" | fuzzel "${FUZZEL_OPTS[@]}" --prompt="$prompt") || exit 0
+    [[ -z "$choice" ]] && exit 0
+
+    case "$choice" in
+      *"Apagar Bluetooth"*|*"Encender Bluetooth"*)
+        toggle_power
+        ;;
+      *"Buscar dispositivos"*)
+        scan_devices
+        ;;
+      *"Abrir Blueman"*)
+        blueman-manager >/dev/null 2>&1 &
+        exit 0
+        ;;
+      *"Cerrar"*)
+        exit 0
+        ;;
+      *)
+        mac=$(printf '%s\n' "$choice" | grep -oE '([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}' | tail -n1)
+        if [[ -n "$mac" ]]; then
+          name=$(printf '%s\n' "$choice" \
+            | sed -E 's/^[^ ]+ //; s/ — conectado.*\[[0-9A-Fa-f:]+\]$//; s/ \[[0-9A-Fa-f:]+\]$//')
+          toggle_device "$mac" "$name"
+        fi
+        ;;
+    esac
+  done
+}
+
+case "${1:-}" in
+  --toggle)
+    toggle_power
+    ;;
+  --print)
+    menu_entries
+    ;;
+  *)
+    open_menu
+    ;;
+esac
