@@ -53,11 +53,42 @@ También puedes pasar la identidad de Git sin prompts:
 GIT_NAME="Tu Nombre" GIT_EMAIL="tu@email" ./install.sh
 ```
 
+## Sincronizar cambios (`dotfiles-sync.sh`)
+
+`dotfiles-sync.sh` copia los cambios de los archivos ya gestionados en
+`~/dotfiles/home/` (desde `~/.config/...` y los dotfiles del home), hace commit
+y push a `origin`. Solo toca rutas que ya están versionadas en el repo; los
+archivos nuevos dentro de directorios gestionados aparecen como candidatos para
+añadirlos con `--add`.
+
+```bash
+# Ver qué cambiaría y qué archivos nuevos son candidatos
+./dotfiles-sync.sh --status
+
+# Simular sin copiar ni commitear
+./dotfiles-sync.sh --dry-run
+
+# Copiar cambios, commit y push (lo normal)
+./dotfiles-sync.sh
+
+# Añadir una config nueva (archivo o directorio) y subirla
+./dotfiles-sync.sh --add ~/.config/swayidle
+
+# Solo commit local, sin push
+./dotfiles-sync.sh --no-push
+```
+
+En `~/.local/bin/dotfiles-sync` hay un enlace al script para ejecutarlo desde
+cualquier sitio. El script omite secretos (`auth.json`, `service.json`, claves,
+tokens...), ignora `.gitconfig` (la identidad vive en `~/.gitconfig.local`) y no
+borra archivos del repo que falten en `~` salvo que pases `--prune`.
+
 ## Estructura
 
 ```text
 dotfiles/
 ├── install.sh
+├── dotfiles-sync.sh
 ├── packages/
 │   ├── pacman.txt       # paquetes oficiales del entorno + apps
 │   ├── aur.txt          # paquetes de AUR
