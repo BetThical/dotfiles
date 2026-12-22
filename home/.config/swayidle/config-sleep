@@ -1,0 +1,8 @@
+# Hooks de suspensión — instancia propia de swayidle siempre activa
+# (ver fullscreen-idle-guard.py).
+
+# Antes de suspender/hibernar: bloquear siempre
+before-sleep 'gtklock --daemonize'
+
+# Al volver de suspender: encender pantallas por si el DPMS no las restaura
+after-resume 'niri msg action power-on-monitors'
